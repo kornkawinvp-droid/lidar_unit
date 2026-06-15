@@ -1,0 +1,19 @@
+# กำหนดกฎการกรองข้อมูล LiDAR แบบ Box Filter
+laser_filter:
+  ros__parameters:
+    filter1:
+      name: box_filter
+      type: laser_filters/LaserScanBoxFilter  # ประเภท Filter ที่ใช้
+      params:
+        box_frame: base_link  # อ้างอิงพิกัดจากจุดศูนย์กลางหุ่นยนต์
+
+        min_x: -0.20    # ขอบหน้าหุ่น (X กลับด้านเพราะเซนเซอร์หันหลัง)
+        max_x: 10.0     # ยืดไปด้านหลังหุ่นไกลๆ
+
+        min_y: -5.0     # ขอบซ้าย
+        max_y: 5.0      # ขอบขวา
+
+        min_z: -5.5     # ขอบล่าง
+        max_z: 5.5      # ขอบบน
+
+        invert: true    # Blacklist — ลบทุกจุดในกล่องนี้ทิ้ง (ตัดตัวถังหุ่นออก)

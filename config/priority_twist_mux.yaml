@@ -1,0 +1,14 @@
+# twist_mux: เหลือแค่ teleop กับ line (safety ย้ายไปเป็น gate แล้ว)
+# รัน: remap cmd_vel_out -> /cmd_vel_raw  (ป้อนเข้า scan_guard)
+twist_mux:
+  ros__parameters:
+    use_stamped: false
+    topics:
+      joystick:
+        topic: cmd_vel_joy
+        timeout: 0.5
+        priority: 50
+      line:
+        topic: cmd_vel_line
+        timeout: 0.5
+        priority: 10

@@ -1,0 +1,12 @@
+scan_guard:
+  ros__parameters:
+    scan_topic:         /scan_filtered
+    cmd_in_topic:       /cmd_vel_raw     # จาก twist_mux
+    cmd_out_topic:      /cmd_vel         # ไป drive node
+    stop_distance:      0.7
+    front_angle_deg:    40.0
+    forward_offset_deg: 180.0
+    min_points:         2
+    clear_count:        3
+    input_timeout:      0.5              # watchdog
+    publish_rate:       20.0
